@@ -1,0 +1,101 @@
+PURE LOVE NETWORK STATE — WHAT EACH FILE CONTROLS
+==================================================
+Every file also says what it controls in a note at its top.
+
+I WANT TO ...                                   OPEN THIS FILE
+----------------------------------------------  -------------------------------------
+Swap the gate / lift circle logo                data/copy.js  -> logos.community
+Swap the door logo                              data/copy.js  -> logos.network
+   (put the PNG in assets/logos/, then change the one path)
+Change the words on top of the gate             data/copy.js  -> gateInscription
+Change the popup wording                        data/copy.js  -> personalise
+Change the colour swatches                      data/copy.js  -> swatches
+Change the welcome on the door                  data/copy.js  -> door
+Change the title under the door logo            data/copy.js  -> networkTitle
+Add or change the LOOPING WELCOME in the lift   data/copy.js  -> liftLoop   (add a line)
+Add or change the single words in the lift      data/copy.js  -> liftWords  (add a line)
+Add or change MARQUEE announcements             data/announcements.js
+Add, rename or reorder floors and wings         data/floors.js
+Add projects (later)                            data/projects.js
+Make steps faster or slower                     data/copy.js  -> timings
+
+The picture seen through the gate               assets/entrance/building-backdrop.svg
+                                                (or use your own: change the path in css/backdrop.css)
+The hall behind the door (ground floor)         assets/entrance/lobby.svg
+The flowers on the door frame                   assets/entrance/garland-h.svg and garland-v.svg
+The flowers on the lift walls                   assets/elevator/floral-wall.svg
+
+How the gate and popup look                     css/entrance.css
+How the door frame, door and lobby look         css/door.css
+How the lift walls, flower, particles look      css/elevator.css
+How the clock, indicator, marquee, panel look   css/lift-control.css
+Building colours and proportions                css/architecture.css
+
+The ORDER of the entrance story                 js/entrance.js
+The lift doors, welcome loop, particles         js/elevator.js
+The floor control, clock, marquee, travelling   js/lift-control.js
+
+IF A NEW VERSION LOOKS UNCHANGED
+  Your browser is showing old files. Open index.html and change ?v=5 to ?v=6
+  (any new number) everywhere it appears, then upload index.html again.
+
+IF SOMETHING IS MISSING
+  A dark note appears at the bottom of the page naming the file or logo that did not
+  load. Check it is uploaded in the right folder with the same spelling and small letters.
+
+--- Added in version 6 ---
+Change the five menu items and their popup words   data/popups.js
+Change Explore / Left wing / Return wording         data/copy.js  -> wings
+How the wings look (sizes, Explore strip, arrows)   css/wings.css
+How the wings work (swipe, tap, badge)              js/wings.js
+How the floating popup looks                        css/popup.css
+
+--- Added in version 10 ---
+The words in Services, Membership, Announcements and Exit    data/popups.js
+The footer links (Substack etc.) at the foot of every popup   data/popups.js  -> PLNS_FOOTER (bottom of the file)
+The newest announcement (the glowing box)                     data/popups.js  -> announcements -> newest
+The other announcements (also the marquee)                    data/announcements.js
+The Join form questions, wording, ways to contribute          data/joinform.js
+Where Join entries are emailed                                data/joinform.js  -> endpoint (top of the file explains it)
+What each menu item shows / how the read-gate works           js/menu.js
+How popups scroll and the fade                                js/popup.js, css/popup.css
+
+--- Added in version 11 ---
+Your Substack and website addresses (footer bar + popup footers)   data/footer.js
+The footer bar's looks (colours, size, icons' glow)                css/footer.css
+The link-preview card picture                                      assets/share/link-preview.jpg
+The link-preview words and address                                 index.html (the <meta> lines near the top)
+
+
+
+==================== FIREBASE (the Join form saves to Firestore) ====================
+WHAT: data/joinform.js -> firebase { projectId, apiKey, collection }. Each Join entry is saved as one
+document in  pln_membershipApplications  with status 'pending' and the time. The World Within
+collections (profiles, messages) are not touched.
+
+STEP 1 - add this block to your Firestore RULES (do NOT replace what is there; do NOT delete World Within's rules):
+  Firebase console -> Build -> Firestore Database -> Rules.
+  Find the line   match /databases/{database}/documents {
+  and paste the block below on a new line directly under it, inside those braces. Then Publish.
+
+    match /pln_membershipApplications/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','email','link','about','contribute','other','thinking','membershipRead','page','clientTime','status','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200 && request.resource.data.email.matches('.+@.+[.].+')
+        && request.resource.data.link.size() <= 300 && request.resource.data.about.size() <= 2000
+        && request.resource.data.contribute.size() <= 800 && request.resource.data.other.size() <= 800
+        && request.resource.data.thinking.size() <= 2000 && request.resource.data.page.size() <= 500
+        && request.resource.data.clientTime.size() <= 40
+        && request.resource.data.membershipRead == 'yes' && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;   // nobody can read the entries from the website; you read them in the console
+    }
+
+STEP 2 - API key: Google Cloud console -> APIs & Services -> Credentials -> the browser key.
+  If it is restricted to certain websites, add this site's address (e.g. https://YOURNAME.github.io/*).
+  If it has no restriction, nothing to do.
+
+STEP 3 - test: open the site, Join the Network, send a test entry, then look in Firestore for it.
+  If the form says "Something went wrong", open the browser console: it prints the reason
+  (403 = rules not added or key restricted; 400 = a field was too long or missing).
+  Email copy (optional): if endpoint in joinform.js is also filled, each entry is ALSO emailed.
