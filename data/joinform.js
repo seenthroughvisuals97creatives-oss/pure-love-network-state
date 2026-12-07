@@ -17,6 +17,18 @@
    filled, the form simply opens the visitor's email app, ready to send.
    ===================================================================== */
 const PLNS_JOIN = {
+  /* ---- FIREBASE (saves each entry in your Firestore database) ----
+     These are the same public web settings World Within already uses (they are not secrets;
+     the security rules in the Firebase console protect the data). Entries are saved in the
+     collection below, each with status 'pending' and the time. Read them in the Firebase console:
+     Build -> Firestore Database -> pln_membershipApplications.
+     Before it works you must add the small rules block from EDIT-GUIDE.txt (section FIREBASE). */
+  firebase: {
+    projectId:  'world-within-1774',
+    apiKey:     'AIzaSyAhTPuc6ete9BoJCOdAf8FDIsZAf-GbFGg',
+    collection: 'pln_membershipApplications'
+  },
+
   endpoint: '',                // <- PASTE the Formspree or Web3Forms address here
   accessKey: '',               // <- Web3Forms only
   fallbackEmail: '',           // <- your email address (optional safety net)
@@ -57,7 +69,7 @@ const PLNS_JOIN = {
   submit: 'Join the Network',
   sending: 'Sending...',
   needs: 'To join: add your name and email, and read the Membership.',
-  privacy: 'Your details are sent to the Pure Love Network of States team by email. We use them only to reply to you.',
+  privacy: 'Your details are saved privately for the Pure Love Network of States team. We use them only to reply to you.',
 
   /* After a successful send */
   thanks: {
@@ -72,6 +84,6 @@ const PLNS_JOIN = {
   /* If something goes wrong */
   error: 'Something went wrong and your request was not sent. Please try again in a moment.',
   errorEmail: 'Send by email instead',
-  notConnected: 'This form is not connected to an email yet, so nothing was sent. (Owner: see data/joinform.js.)',
+  notConnected: 'This form is not connected yet, so nothing was sent. (Owner: see data/joinform.js.)',
   mailOpened: 'Your email app should have opened with your answers ready. Press send there to finish.'
 };
