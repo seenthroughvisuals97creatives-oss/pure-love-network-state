@@ -15,5 +15,6 @@ const PLNS_SITE_FOOTER = {
     { label: 'Pure Love Community on Substack', short: 'Community', icon: 'community', url: 'https://substack.com/@purelovenetwork' },   // <- PASTE your Substack address
     { label: 'Pure Love Network of States',     short: 'Website',   icon: 'site',      url: 'https://pure-love-network.carrd.co/' }    // <- PASTE your network website address
   ],
+  stats: { goatcounter: 'commlove', showCount: true, label: 'visitors' },
   copyright: 'Pure Love Network of States'
 };
