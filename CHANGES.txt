@@ -1,0 +1,1 @@
+v20: stillness notice over the gate (no added time); bell (inside the lift, top right) replaces the ? button; light/dark switch (top left of the lift, plus sun/moon in the name box); dark colours with thin text edge; World Within box first in Our Services; go-down hint after a swipe up; marquee tags can take you to a floor.
