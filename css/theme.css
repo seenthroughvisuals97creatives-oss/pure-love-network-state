@@ -1,0 +1,174 @@
+/* =====================================================================
+   css/theme.css — THE LAST-LAP ADDITIONS
+     1. STILLNESS NOTICE   (over the gate; words in data/still.js)
+     2. BELL               (top right of the lift; words in data/about.js)
+     3. LIGHT / DARK SWITCH (top left of the lift, and the sun / moon pair in the name box)
+     4. "GO DOWN" HINT, and the highlighted World Within box in Our Services
+     5. DARK            (colours used when the visitor chooses dark)
+   Nothing here changes the light look. Dark only applies to the lift, wings, popups and footer.
+   ===================================================================== */
+
+/* ---------- 1. STILLNESS NOTICE ---------- */
+.still {
+  position: absolute; inset: 0; z-index: 7; display: grid; place-items: center; padding: 18px;
+  pointer-events: none; opacity: 0; visibility: hidden;
+  transition: opacity var(--still-fade, 700ms) ease, visibility 0s linear var(--still-fade, 700ms);
+}
+.still[hidden] { display: none; }
+.still.show { opacity: 1; visibility: visible; transition: opacity var(--still-fade, 700ms) ease; }
+.still-card {
+  width: min(88%, 380px); padding: 1.7rem 1.5rem 1.6rem; text-align: center;
+  background: var(--charcoal); color: var(--ivory);
+  border: 1px solid rgba(200,169,106,.6); border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 0 60px rgba(200,169,106,.14), 0 24px 60px rgba(0,0,0,.5);
+  transform: translateY(8px); transition: transform calc(var(--still-fade, 700ms) * 1.6) ease;
+}
+.still.show .still-card { transform: translateY(0); }
+.still-mark { display: block; width: 34px; height: 34px; margin: 0 auto .8rem; }
+.still-mark[hidden] { display: none; }
+.still-head { margin: 0 0 .7rem; font: 700 1.02rem/1.45 "Helvetica Neue", Arial, sans-serif; letter-spacing: .2em; color: #e2c98d; }
+.still-sub { margin: 0; font: 1rem/1.65 Georgia, serif; color: #d6d0c4; }
+
+/* ---------- 2. BELL (top right of the lift) and 3. SWITCH (top left) ---------- */
+.about-btn, .theme-btn {
+  position: absolute; z-index: 7; top: 24px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+  cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 1.4s ease .5s;
+  -webkit-tap-highlight-color: transparent;
+}
+.about-btn::after, .theme-btn::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }   /* the touch area is 48px */
+.about-btn { right: 22px; left: auto; background: radial-gradient(circle at 35% 30%, #e0505f, #b8303d); box-shadow: 0 0 0 1.5px #fff6e0, 0 0 9px 1px rgba(200,70,85,.3); }
+.theme-btn { left: 22px;  right: auto; background: #fbf6ea; box-shadow: 0 0 0 1.5px #d9bd7a, 0 2px 7px rgba(120,90,30,.22); }
+.about-btn svg { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); pointer-events: none; }
+.theme-btn svg { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); pointer-events: none; }
+.lift.open .about-btn, .lift.open .theme-btn { opacity: 1; pointer-events: auto; }
+.lift.open .about-btn { animation: bell-breathe 5s ease-in-out infinite; }
+.about-btn:hover, .about-btn:focus-visible, .theme-btn:hover, .theme-btn:focus-visible { outline: none; filter: brightness(1.06); }
+.about-btn:focus-visible, .theme-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@keyframes bell-breathe {      /* a soft, slow glow, never a flash */
+  0%, 100% { box-shadow: 0 0 0 1.5px #fff6e0, 0 0 7px 1px rgba(200,70,85,.22); }
+  50%      { box-shadow: 0 0 0 1.5px #fff6e0, 0 0 13px 3px rgba(200,70,85,.42); }
+}
+@media (prefers-reduced-motion: reduce) { .lift.open .about-btn { animation: none; box-shadow: 0 0 0 1.5px #fff6e0, 0 0 11px 2px rgba(200,70,85,.34); } }
+/* the switch shows what a tap will give you: a moon in light mode, a bright sun in dark mode */
+.theme-btn .ic-sun { display: none; }
+html[data-theme="dark"] .theme-btn .ic-moon { display: none; }
+html[data-theme="dark"] .theme-btn .ic-sun { display: block; }
+html[data-theme="dark"] .theme-btn { background: #2c2a33; box-shadow: 0 0 0 1.5px #e0c27a, 0 0 12px 2px rgba(246,198,67,.45); }
+/* the name and the kicker make room for the two buttons */
+.lift-kicker, .lift-name { margin-left: auto; margin-right: auto; max-width: calc(100% - 132px); }
+.about-body h3 { margin: 1.15rem 0 .3rem; font: 400 1.02rem/1.3 Georgia, serif; color: var(--ink); }
+.about-body h3:first-child { margin-top: .2rem; }
+.about-body p { margin: 0 0 .8rem; line-height: 1.65; }
+
+/* The sun / moon pair in the name box: sits at the end of the colour circles, adds no height */
+.theme-pair { display: inline-flex; align-items: center; gap: .6rem; margin-left: .5rem; padding-left: .8rem; border-left: 1px solid rgba(200,169,106,.45); }
+.theme-dot {
+  position: relative; width: 42px; height: 42px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 2px solid rgba(200,169,106,.55); background: #26262a; overflow: hidden;
+}
+.theme-dot[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--gold); }
+.theme-dot::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; }
+.theme-dot-light::before { background: #f2c14e; box-shadow: 0 0 0 3px rgba(242,193,78,.35), 0 0 10px 3px rgba(242,193,78,.45); inset: 11px; }
+.theme-dot-dark::before  { background: transparent; box-shadow: inset -7px -2px 0 0 #d9d2c3; inset: 10px; transform: rotate(-20deg); }
+
+/* the little stars rising in the visitor's colour: bigger and clearer, still slow and calm (the lift picture is never covered) */
+.lp { background: color-mix(in srgb, var(--visitor), #ffffff 12%); animation-name: lp-rise-clear; }
+html[data-theme="dark"] .lp { background: color-mix(in srgb, var(--visitor), #ffffff 45%); }
+@keyframes lp-rise-clear {
+  0%   { transform: translateY(0) scale(1.9);      opacity: 0; }
+  14%  { opacity: .85; }
+  80%  { opacity: .7; }
+  100% { transform: translateY(-760px) scale(1.9); opacity: 0; }
+}
+/* the page itself never pulls down to refresh (a swipe down in the lift is a lift move, not a reload) */
+html, body { overscroll-behavior: none; }
+.lift { touch-action: pan-x pinch-zoom; }
+
+/* ---------- 4. "GO DOWN" HINT, and the highlighted World Within box ---------- */
+.lift-hint {
+  position: absolute; z-index: 6; left: 50%; bottom: 96px; width: max-content; max-width: 82%; margin: 0; padding: .55rem 1rem; transform: translate(-50%, 6px);
+  border: 1px solid rgba(200,169,106,.8); border-radius: 999px; background: rgba(251,248,241,.94); color: var(--ink);
+  font: .74rem/1.45 "Helvetica Neue", Arial, sans-serif; letter-spacing: .06em; text-align: center;
+  opacity: 0; transition: opacity 1.4s ease, transform 1.4s ease; pointer-events: none;
+}
+.lift-hint.show { opacity: 1; transform: translate(-50%, 0); }
+
+.pop-feature {
+  margin: .3rem 0 1.5rem; padding: 1rem 1.1rem 1.05rem; border: 1px solid rgba(200,169,106,.95); border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf7, #f8f0dc); box-shadow: 0 0 0 4px rgba(200,169,106,.14), 0 0 20px rgba(200,169,106,.5);
+}
+.pop-feature .pop-h { margin-top: 0; border-bottom: 0; padding-bottom: .1rem; font-size: 1.12rem; }
+.pop-feature p:last-child { margin-bottom: 0; }
+.pf-tag {
+  display: inline-block; margin: 0 0 .45rem; padding: .22rem .6rem; border-radius: 999px; background: #c8a96a; color: #2a2622;
+  font: 700 .62rem/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase;
+}
+
+/* a floor name in the marquee that takes you to that floor */
+.marquee-go { cursor: pointer; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+
+/* ---------- 5. DARK ---------- */
+/* one dark shade for the area around the lift (it fades in once the lift is open) */
+.stage-night {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at 50% 40%, #26242c 0%, #18171c 60%, #111015 100%); transition: opacity 1.4s ease;
+}
+html[data-theme="dark"] #stage[data-wings="show"] .stage-night { opacity: 1; }
+
+/* the colour words the lift, wings, popups and footer use now take their dark values */
+html[data-theme="dark"] :is(#lift, .wing, .pop-root, .site-footer, .floor-badge) {
+  --ink: #ece6d8; --ash: #b8b1a3; --champagne: #4a463e; --ivory: #1a191f;
+  --visitor-deep: color-mix(in srgb, var(--visitor), #ffffff 18%);
+}
+/* every word over the changing lift pictures gets a thin dark edge (about 1px) so it stays readable */
+html[data-theme="dark"] :is(.lift-kicker, .lift-name, .lift-loop, .lw-word, .lw-line, .fi-current, .fi-dir, .fi-trip, .lift-title, .lift-title span, .fp-heading) {
+  text-shadow: -1px 0 rgba(0,0,0,.8), 1px 0 rgba(0,0,0,.8), 0 -1px rgba(0,0,0,.8), 0 1px rgba(0,0,0,.8), 0 0 7px rgba(0,0,0,.55);
+}
+html[data-theme="dark"] .lift { border-color: #4a463e; box-shadow: inset 0 0 0 2px var(--gold), 0 24px 60px rgba(0,0,0,.55); }
+html[data-theme="dark"] .lift-interior { background: linear-gradient(180deg, rgba(34,32,40,.80), rgba(20,19,25,.90)); }
+html[data-theme="dark"] .lift-scene::after { background: linear-gradient(180deg, rgba(20,19,25,.5), rgba(16,15,20,.34) 50%, rgba(16,15,20,.58)); }
+html[data-theme="dark"] .lift-wall { opacity: .3; }
+@supports (color: color-mix(in srgb, red, blue)) {
+  html[data-theme="dark"] .lift-name { color: color-mix(in srgb, var(--visitor), #ffffff 38%); }
+}
+html[data-theme="dark"] .lift-loop { color: #ddd6c7; }
+html[data-theme="dark"] :is(.fi-dir, .fi-trip, .lw-line) { color: #d2cbbd; }
+html[data-theme="dark"] .clock-face { fill: rgba(42,40,48,.88); }
+html[data-theme="dark"] .floor-indicator { background: rgba(42,40,48,.88); }
+html[data-theme="dark"] .marquee { background: rgba(42,40,48,.82); }
+html[data-theme="dark"] #floor-panel { background: #26242c; box-shadow: 0 16px 38px rgba(0,0,0,.6); }
+html[data-theme="dark"] .fp-floor[aria-current="true"] { background: rgba(255,255,255,.13); }
+html[data-theme="dark"] .fp-floor::after { background: #5d584a; }
+html[data-theme="dark"] .fp-floor, html[data-theme="dark"] .fp-menu-item { color: #ece6d8; }
+html[data-theme="dark"] .pillar-stone { stroke: #cdb27a; }
+
+/* the bell, switch and hint in dark */
+html[data-theme="dark"] .lift-hint { background: rgba(38,36,44,.95); color: #ece6d8; }
+
+/* wings */
+html[data-theme="dark"] .wing { background: linear-gradient(180deg, rgba(36,34,42,.9), rgba(22,21,27,.94)); box-shadow: 0 18px 46px rgba(0,0,0,.5), inset 0 0 0 5px rgba(30,28,35,.7), inset 0 0 0 6px rgba(200,169,106,.28); }
+html[data-theme="dark"] .wing.open { background: linear-gradient(180deg, #26242c, #1b1a20); }
+html[data-theme="dark"] .wing-orn::after { background: #26242c; }
+html[data-theme="dark"] .wing-card { background: linear-gradient(180deg, #2c2a32, #24222a); }
+html[data-theme="dark"] .wing-card.fill { background: #2a2830; }
+html[data-theme="dark"] .floor-badge { background: #26242c; color: #ece6d8; }
+
+/* popups */
+html[data-theme="dark"] .pop-card { background: linear-gradient(180deg, #2a2831, #1f1e25); box-shadow: 0 24px 60px rgba(0,0,0,.6), inset 0 0 0 4px #25232b, inset 0 0 0 5px rgba(200,169,106,.35); }
+html[data-theme="dark"] .pop-body p, html[data-theme="dark"] .pop-list li, html[data-theme="dark"] .an-list li, html[data-theme="dark"] .jf-check, html[data-theme="dark"] .jf-agree { color: #d9d2c3; }
+html[data-theme="dark"] .pop-foot { background: rgba(30,28,35,.96); }
+html[data-theme="dark"] :is(.pop-links a, .an-tag, .an-link, .jf-hint) { color: #dcc07e !important; }
+html[data-theme="dark"] :is(.pop-read-status, .jf-label, .jf-contribute legend) { color: #cfc8ba; }
+html[data-theme="dark"] :is(.jf-read-note, .jf-privacy, .jf-msg, .jf-mail) { color: #cfc8ba !important; }
+html[data-theme="dark"] .jf-submit { color: #f3ecdc; }
+html[data-theme="dark"] .soft-btn { background: rgba(255,255,255,.08); color: #ece6d8; }
+html[data-theme="dark"] .an-newest { background: linear-gradient(180deg, #2e2b33, #25222a); }
+html[data-theme="dark"] .jf input[type="text"], html[data-theme="dark"] .jf input[type="email"], html[data-theme="dark"] .jf textarea { background: #1a191f; color: #ece6d8; }
+html[data-theme="dark"] .pop-feature { background: linear-gradient(180deg, #34302a, #2a2722); }
+html[data-theme="dark"] .pf-tag { background: #d9bd7a; }
+html[data-theme="dark"] .pop-scrim { background: rgba(8,7,10,.6); }
+
+/* footer */
+html[data-theme="dark"] .site-footer { background: rgba(30,28,35,.84); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+html[data-theme="dark"] :is(.sf-copy, .sf-count) { color: #b8b1a3; }
+html[data-theme="dark"] .sf-link:hover, html[data-theme="dark"] .sf-link:focus-visible { color: #dcc07e; }
