@@ -1,0 +1,1 @@
+v21: swipe down = lift rises; top-floor hint; no pull-to-refresh; bell 40px with softer glow; moon/sun switch icon; clearer rising stars; new About words with a Harmony section.
